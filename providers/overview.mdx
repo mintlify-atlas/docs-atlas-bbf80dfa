@@ -1,0 +1,96 @@
+---
+title: "AI providers"
+description: "GenosOS supports three curated AI providers with full tool calling support — pick one, paste your key, and start talking."
+---
+
+GenosOS ships with three hand-picked providers. Every provider on the list has been verified to work with the full tool-calling pipeline, smart model routing, and conversational configuration. No half-supported models, no "experimental" flags.
+
+## No configuration paralysis
+
+Most AI tools ask you to choose from dozens of providers, each with its own setup screen, credential format, and model naming convention. GenosOS does not. Pick one provider, paste your API key, and you are done. The assistant handles everything else.
+
+```
+First run:
+  → "Which provider would you like to use? Anthropic, OpenAI, or Gemini"
+  → "Paste your API key"
+  → Done. Browser opens. Start talking.
+```
+
+## Provider overview
+
+| Provider | Default model | Boost model |
+|----------|--------------|-------------|
+| **Anthropic** | Claude Sonnet 4.6 | Claude Opus 4.6 |
+| **OpenAI** | GPT-5.4 | o3 |
+| **Gemini** | Gemini 2.5 Pro | Gemini 3 Pro |
+
+Every provider uses a two-tier model pair:
+
+- **Default model** — used for everyday tasks. Fast and cost-efficient.
+- **Boost model** — reserved for complex or high-stakes tasks. Activated automatically.
+
+## Smart model routing
+
+You never have to switch models manually. GenosOS watches for signals in your language and auto-escalates to the boost model mid-conversation when it detects importance, urgency, or a request for excellence.
+
+The `boost` tool activates the best available model for the current provider the moment it's needed — then the conversation continues without interruption.
+
+Examples that trigger boost:
+
+- "This is really important, I need to get it right"
+- "Make sure this is perfect"
+- "I need your best work on this"
+- "This is urgent"
+
+<Note>
+Boost escalation is transparent. The assistant does not announce the model switch — it simply uses the more capable model for that response and continues.
+</Note>
+
+## Configuring your provider
+
+### First-run wizard
+
+On first run, GenosOS walks you through provider selection interactively:
+
+<Steps>
+  <Step title="Choose a provider">
+    The wizard presents three options: Anthropic, OpenAI, or Gemini.
+  </Step>
+  <Step title="Paste your API key">
+    Enter the key you created on the provider's dashboard. GenosOS validates it immediately.
+  </Step>
+  <Step title="Done">
+    The browser opens. Your key is stored encrypted in the vault. You will not be asked again.
+  </Step>
+</Steps>
+
+### Switching providers conversationally
+
+You can change your active provider at any time by telling the assistant:
+
+```
+"Switch to Anthropic"
+"Use OpenAI"
+"Switch me over to Gemini"
+"Set my provider to Anthropic"
+```
+
+The assistant will ask for your API key if it does not already have one on file for that provider.
+
+<Tip>
+You can store keys for multiple providers. GenosOS encrypts all credentials in the vault — switching between providers is instant once each key is stored.
+</Tip>
+
+## Provider pages
+
+<CardGroup cols={2}>
+  <Card title="Anthropic (Claude)" icon="robot" href="/providers/anthropic">
+    Claude Sonnet 4.6 by default, Opus 4.6 for complex tasks. Strong reasoning and coding.
+  </Card>
+  <Card title="OpenAI (GPT)" icon="microchip" href="/providers/openai">
+    GPT-5.4 by default, o3 for complex reasoning. Broad capability across all task types.
+  </Card>
+  <Card title="Google Gemini" icon="google" href="/providers/gemini">
+    Gemini 2.5 Pro by default, Gemini 3 Pro for boost. Multimodal support built in.
+  </Card>
+</CardGroup>

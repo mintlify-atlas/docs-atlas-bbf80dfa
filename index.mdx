@@ -1,97 +1,68 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
+title: "GenosOS Documentation"
+description: "Your private AI assistant — across every channel. Self-hosted, encrypted by default, configured entirely through conversation."
 ---
 
-## Setting up
+GenosOS is a self-hosted AI assistant that connects to WhatsApp, Telegram, Slack, Discord, Signal, iMessage, and more — all from a single gateway running on your hardware. Your conversations stay private, encrypted at rest with AES-256-GCM, and configured through natural language rather than config files or dashboards.
 
-Get your documentation site up and running in minutes.
-
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
-
-## Make it yours
-
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
+<CardGroup cols={2}>
+  <Card title="Quick Start" icon="rocket" href="/quickstart">
+    Get GenosOS running in under five minutes — from install to first conversation.
   </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
+  <Card title="Connect Channels" icon="comments" href="/channels/overview">
+    Link WhatsApp, Telegram, Slack, Discord, Signal, and more to your assistant.
   </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
+  <Card title="AI Providers" icon="microchip" href="/providers/overview">
+    Choose from Anthropic, OpenAI, or Gemini — paste one API key and you're done.
   </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
+  <Card title="Agents & Skills" icon="robot" href="/agents/overview">
+    Create specialized agents for your business with 12 ready-made templates.
   </Card>
-</Columns>
+</CardGroup>
 
-## Create beautiful pages
+## Why GenosOS?
 
-Everything you need to create world-class documentation.
+Most AI assistants are stateless, cloud-only, and require technical setup. GenosOS is different:
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
-  </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
-  </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
-  </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
-  </Card>
-</Columns>
+- **Runs on your hardware** — your conversations never leave your machine
+- **Encrypted by default** — AES-256-GCM encryption at rest, not optional
+- **Remembers you** — persistent memory with semantic search across sessions
+- **Works across channels** — one assistant, all your messaging apps
+- **Configured by talking** — say "connect my WhatsApp" instead of editing JSON
 
-## Need inspiration?
+<Steps>
+  <Step title="Install Bun and clone the repo">
+    Install the Bun runtime, then clone and set up GenosOS with a single command.
+    ```bash
+    curl -fsSL https://bun.sh/install | bash
+    git clone https://github.com/estebanrfp/genos.git && cd genos
+    pnpm setup
+    ```
+  </Step>
+  <Step title="Start the gateway">
+    Launch the gateway. On first run, you'll be prompted to choose a provider and paste your API key.
+    ```bash
+    bun genosos.mjs gateway
+    ```
+  </Step>
+  <Step title="Open the interface and start chatting">
+    The browser opens automatically at `http://127.0.0.1:18789`. Everything else — connecting channels, creating agents, configuring security — happens through conversation.
+  </Step>
+</Steps>
 
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+## Explore the docs
+
+<CardGroup cols={2}>
+  <Card title="Installation guide" icon="download" href="/installation">
+    Detailed setup for macOS, Linux, and Raspberry Pi.
+  </Card>
+  <Card title="Voice calls" icon="phone" href="/channels/voice">
+    Set up bidirectional phone calls via Twilio, Telnyx, or OpenAI Realtime.
+  </Card>
+  <Card title="Security & vault" icon="shield" href="/security/overview">
+    Understand the NYXENC1 vault, Fortress Mode, and WebAuthn/Touch ID.
+  </Card>
+  <Card title="CLI reference" icon="terminal" href="/reference/cli">
+    Full reference for every `genosos` command and subcommand.
+  </Card>
+</CardGroup>

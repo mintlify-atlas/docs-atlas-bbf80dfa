@@ -1,0 +1,109 @@
+---
+title: "Fortress Mode"
+description: "One command enables full security hardening: Keychain storage, buffer zeroing, SQLite hardening, OS exclusions, vault auto-lock, and rate limiting."
+---
+
+Fortress Mode applies every available hardening option in a single operation. It is designed for users who want the strongest security posture without reading a checklist.
+
+## Enable Fortress Mode
+
+```bash
+bun genosos.mjs agent --message "harden security"
+```
+
+You can also trigger it by typing the same message in the chat interface.
+
+## What Fortress Mode enables
+
+| Feature | Description |
+|---------|-------------|
+| macOS Keychain storage | Vault passphrase stored in Keychain — no interactive prompt on startup |
+| Buffer zeroing | Secret values zeroed in memory immediately after use |
+| SQLite hardening | WAL mode enabled, integrity checks on startup |
+| OS exclusions | `~/.genosv1/` excluded from Spotlight indexing and Time Machine backups |
+| Vault auto-lock | Vault locks after 30 minutes of inactivity |
+| Rate limiting | Gateway endpoints rate-limited to prevent brute-force attacks |
+
+<Note>
+  Fortress Mode is idempotent — running it multiple times is safe. It checks current state and only applies what is not already enabled.
+</Note>
+
+## Autonomous doctor
+
+The autonomous doctor engine runs 7 automated security checks and can auto-fix common misconfigurations.
+
+```bash
+genosos doctor
+```
+
+You can also trigger it by telling your assistant:
+
+```
+run security audit
+```
+
+For a deeper scan that includes skill analysis:
+
+```bash
+config_manage security audit value=deep
+```
+
+The deep scan runs an 8-rule static scanner on all installed skills, checking for `exec`/`spawn` calls, `eval` usage, crypto-mining patterns, data exfiltration, environment harvesting, and obfuscated code.
+
+## WebAuthn / Touch ID
+
+GenosOS supports biometric authentication for gateway access using WebAuthn (Touch ID on macOS).
+
+<Steps>
+  <Step title="Initiate registration">
+    Tell your assistant: "register Touch ID"
+  </Step>
+  <Step title="Complete biometric prompt">
+    A browser overlay appears. Touch the Touch ID sensor on your device.
+  </Step>
+  <Step title="Confirmation">
+    The overlay closes and the agent confirms registration. Touch ID is now required for sensitive gateway operations.
+  </Step>
+</Steps>
+
+The agent triggers the WebAuthn overlay on demand — you never need to navigate to a settings panel.
+
+## DM policies
+
+DM policies control which external senders can reach the agent. Configure per-channel through conversation.
+
+| Policy | Behavior |
+|--------|----------|
+| `pairing` | Default. Unknown senders receive an 8-character alphanumeric code. Message not processed until approved. |
+| `open` | Anyone can message. Also set `allowFrom: ["*"]` to allow all senders. |
+| `closed` | No new DMs accepted from unknown senders. |
+
+To configure a specific channel, tell your assistant:
+
+```
+Set WhatsApp to pairing mode
+```
+
+```
+Set Telegram to closed
+```
+
+<Warning>
+  Setting `dmPolicy` to `open` without also setting `allowFrom: ["*"]` is a misconfiguration. The autonomous doctor will flag this. GenosOS will warn and refuse to apply the change unless both fields are set together.
+</Warning>
+
+## Security audit skill
+
+Run a full security audit at any time:
+
+```
+config_manage security audit
+```
+
+For deep scanning including skills analysis:
+
+```
+config_manage security audit value=deep
+```
+
+The audit checks gateway binding, DM policies, vault status, channel tool restrictions, Keychain integration, audit log integrity, and installed skill safety.

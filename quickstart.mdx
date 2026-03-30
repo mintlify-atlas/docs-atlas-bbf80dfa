@@ -1,80 +1,91 @@
 ---
-title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+title: "Quick start"
+description: "Get GenosOS running and connected to your first channel in under five minutes."
 ---
 
-## Get started in three steps
+<Steps>
+  <Step title="Install Bun">
+    GenosOS requires Bun as its runtime. If you already have Bun >=1.2.0 installed, skip this step.
 
-Get your documentation site running locally and make your first customization.
+    ```bash
+    curl -fsSL https://bun.sh/install | bash
+    ```
 
-### Step 1: Set up your local environment
+    Verify the install:
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
-    
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
-    
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
+    ```bash
+    bun --version
+    ```
+  </Step>
 
-### Step 2: Deploy your changes
+  <Step title="Install pnpm">
+    GenosOS uses pnpm as its package manager.
 
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
+    ```bash
+    npm install -g pnpm
+    ```
+  </Step>
 
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
+  <Step title="Clone and set up the repo">
+    ```bash
+    git clone https://github.com/estebanrfp/genos.git
+    cd genos
+    pnpm setup
+    ```
 
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
+    `pnpm setup` runs three things: `pnpm install`, `pnpm build`, and `pnpm ui:build`. It takes about a minute on first run.
+  </Step>
 
-### Step 3: Go live
+  <Step title="Start the gateway">
+    ```bash
+    bun genosos.mjs gateway
+    ```
 
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
+    On the very first run, a setup wizard walks you through choosing a provider and pasting your API key. You'll pick from three options:
 
-## Next steps
+    | Provider | Where to get a key |
+    |----------|-------------------|
+    | Anthropic | [console.anthropic.com](https://console.anthropic.com) → API Keys |
+    | OpenAI | [platform.openai.com](https://platform.openai.com) → API Keys |
+    | Google Gemini | [aistudio.google.com](https://aistudio.google.com) → Get API key |
+  </Step>
 
-Now that you have your docs running, explore these key features:
+  <Step title="Open the Control UI">
+    After the wizard completes, the browser opens automatically at `http://127.0.0.1:18789`. You'll see a chat interface — this is your assistant.
+  </Step>
+
+  <Step title="Configure by talking">
+    Everything from here is done conversationally. Some things to try:
+
+    ```
+    "Connect my WhatsApp"
+    → QR code appears, scan with your phone, done.
+
+    "Connect Telegram"
+    → Agent guides you through @BotFather step by step.
+
+    "Harden security"
+    → Fortress Mode activates: Keychain, audit log, auto-lock, rate limiting.
+
+    "Create an assistant for my dental clinic"
+    → Specialized agent deployed with WhatsApp + voice + appointment handling.
+    ```
+  </Step>
+</Steps>
+
+## What's next?
 
 <CardGroup cols={2}>
-
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
-
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
-
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
-
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
-
+  <Card title="Connect channels" icon="comments" href="/channels/overview">
+    Link WhatsApp, Telegram, Slack, Discord, Signal, and more.
+  </Card>
+  <Card title="AI providers" icon="microchip" href="/providers/overview">
+    Switch providers or configure multiple API keys.
+  </Card>
+  <Card title="Agent templates" icon="robot" href="/agents/templates">
+    Deploy a specialized business agent from one of 12 templates.
+  </Card>
+  <Card title="Security & vault" icon="shield" href="/security/overview">
+    Understand encryption, Fortress Mode, and WebAuthn.
+  </Card>
 </CardGroup>
-
-<Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
-</Note>

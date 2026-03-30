@@ -1,0 +1,114 @@
+{
+  "projectType": "saas",
+  "projectName": "GenosOS",
+  "projectDescription": "A self-hosted, encrypted AI assistant that connects to WhatsApp, Telegram, Slack, Discord, and more — configured entirely through natural conversation.",
+  "theme": "luma",
+  "primaryColor": "#848c8e",
+  "lightColor": "#11161e",
+  "darkColor": "#cfd0d2",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "installation"
+            ]
+          },
+          {
+            "group": "Channels",
+            "pages": [
+              "channels/overview",
+              "channels/whatsapp",
+              "channels/telegram",
+              "channels/slack",
+              "channels/discord",
+              "channels/signal",
+              "channels/voice"
+            ]
+          },
+          {
+            "group": "AI Providers",
+            "pages": [
+              "providers/overview",
+              "providers/anthropic",
+              "providers/openai",
+              "providers/gemini"
+            ]
+          },
+          {
+            "group": "Agents & Skills",
+            "pages": [
+              "agents/overview",
+              "agents/multi-agent",
+              "agents/templates",
+              "agents/skills"
+            ]
+          },
+          {
+            "group": "Security",
+            "pages": [
+              "security/overview",
+              "security/vault",
+              "security/fortress-mode"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Reference",
+        "groups": [
+          {
+            "group": "CLI Reference",
+            "pages": [
+              "reference/cli",
+              "reference/config",
+              "reference/gateway"
+            ]
+          },
+          {
+            "group": "Architecture",
+            "pages": [
+              "reference/architecture",
+              "reference/extensions",
+              "reference/memory"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Self-hosted with AES-256-GCM encryption at rest (NYXENC1 vault)",
+    "Multi-channel messaging: WhatsApp, Telegram, Slack, Discord, Signal, iMessage, and more",
+    "Conversational configuration — no dashboards or config files needed",
+    "Persistent memory with TOON compaction and semantic search",
+    "Multi-agent system with agent-to-agent (A2A) communication",
+    "Smart model routing with auto-escalation to advanced models",
+    "Bidirectional voice calls via Twilio/Telnyx/OpenAI Realtime API",
+    "12 pre-built agent templates for businesses (dental clinic, law firm, restaurant, etc.)",
+    "Semantic tool filtering saves 2000–3000 tokens per request",
+    "60+ bundled skills (GitHub, HubSpot, Stripe, Google Calendar, and more)",
+    "Fortress Mode: macOS Keychain, WebAuthn/Touch ID, audit log, auto-lock",
+    "Plugin/extension system with 29 active channel extensions"
+  ],
+  "publicApiSurface": [
+    "bun genosos.mjs gateway",
+    "bun genosos.mjs agent --message \"...\"",
+    "bun genosos.mjs tui",
+    "genosos vault set|get|list|delete",
+    "genosos channels status --probe",
+    "genosos models list",
+    "genosos agents list",
+    "genosos config set <path> <value>",
+    "config_manage describe|set|get|remove|list",
+    "pnpm setup",
+    "pnpm gateway:watch",
+    "pnpm test:fast",
+    "Plugin SDK: genosos/plugin-sdk"
+  ]
+}

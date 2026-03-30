@@ -1,0 +1,106 @@
+---
+title: "Channels overview"
+description: "One assistant, all your channels — messages from any channel land in the same conversation."
+---
+
+GenosOS connects to every channel you already use. WhatsApp, Telegram, Slack, Discord, Signal, voice calls — they all route to the same assistant, with the same memory and context. You don't manage separate bots. You have one assistant that happens to be everywhere.
+
+## How to connect any channel
+
+You don't edit config files. You tell your assistant what you want:
+
+```
+You: "Connect my WhatsApp"
+     → QR code overlay appears, you scan it, done.
+
+You: "Connect Telegram"
+     → Agent walks you through @BotFather in five steps.
+
+You: "I want to receive phone calls"
+     → Agent asks for your Twilio credentials and sets up the webhook.
+```
+
+The agent knows every setup step. You just follow the conversation.
+
+## Messaging channels
+
+| Channel  | Library                  | Status     |
+| -------- | ------------------------ | ---------- |
+| WhatsApp | @whiskeysockets/baileys  | Production |
+| Telegram | grammY                   | Production |
+| Slack    | @slack/bolt              | Production |
+| Discord  | discord.js (@buape/carbon) | Production |
+| Signal   | signal-utils             | Production |
+| iMessage | macOS native             | Production |
+
+## Voice channels
+
+| Channel       | Technology                            | Status       |
+| ------------- | ------------------------------------- | ------------ |
+| Voice Calls   | Twilio / Telnyx / Plivo + OpenAI Realtime STT | Production   |
+| Realtime Call | OpenAI Realtime API (true bidirectional) | Experimental |
+| Local TTS     | Kokoro (on-device, no cloud)          | Production   |
+
+## Additional channels
+
+Google Chat, Microsoft Teams, Matrix, Nostr, Twitch, LINE, WebChat — available as optional extensions. Tell your assistant "I use Teams" or "I use LINE" to get started.
+
+## DM policy
+
+Every channel has a DM policy that controls who can reach your assistant. The default is `pairing` — the safest option for a new setup.
+
+| Policy     | Behavior                                                          |
+| ---------- | ----------------------------------------------------------------- |
+| `pairing`  | Unknown senders receive an 8-character alphanumeric code. You approve each one.    |
+| `allowlist` | Only phone numbers or user IDs you specify can send messages.   |
+| `open`     | Anyone can message your assistant.                                |
+| `disabled` | The channel ignores all incoming messages.                        |
+
+To change the policy conversationally:
+
+```
+You: "Only let my contacts message me on WhatsApp"
+You: "Open Telegram to anyone"
+You: "Disable DMs on Discord"
+```
+
+The agent translates your intent into the correct configuration automatically.
+
+## Channel tool restrictions
+
+Not all channels carry the same level of trust. GenosOS applies a deny-only security layer based on the channel that delivered the message:
+
+| Channel context             | Restrictions                             |
+| --------------------------- | ---------------------------------------- |
+| Web UI (localhost)          | None — full tool access                  |
+| WhatsApp / Telegram / Discord / Signal | `exec`, `bash`, `process` denied |
+| Voice calls (inbound)       | Nearly all tools denied except session management |
+
+This means a message arriving through WhatsApp cannot trigger shell commands on your machine — even if the message asks for it. The restriction is architectural, not advisory. It applies regardless of what the message says.
+
+<Note>
+You can still read files, search memory, send messages, and use web tools from messaging channels. Only shell execution is blocked.
+</Note>
+
+## Channel pages
+
+<CardGroup cols={2}>
+  <Card title="WhatsApp" icon="whatsapp" href="/channels/whatsapp">
+    Connect via QR code scan. No token required.
+  </Card>
+  <Card title="Telegram" icon="telegram" href="/channels/telegram">
+    Create a bot via @BotFather and paste the token.
+  </Card>
+  <Card title="Slack" icon="slack" href="/channels/slack">
+    Socket Mode or HTTP mode with @slack/bolt.
+  </Card>
+  <Card title="Discord" icon="discord" href="/channels/discord">
+    Developer Portal bot token with Message Content Intent.
+  </Card>
+  <Card title="Signal" icon="signal" href="/channels/signal">
+    Requires signal-cli and a dedicated phone number.
+  </Card>
+  <Card title="Voice calls" icon="phone" href="/channels/voice">
+    Inbound and outbound calls with Twilio, Telnyx, or Plivo.
+  </Card>
+</CardGroup>
